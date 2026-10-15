@@ -1755,6 +1755,11 @@ typedef enum transparency_ {
 	  buffer! This usually looks -really- glowy, so it makes for good
 	  particles or lighting effects.*/
 	transparency_add = 4,
+	/*Blends a color that is already premultiplied by its alpha: the
+	  destination keeps (1 - alpha) of itself and the color is added on
+	  top. Unlike transparency_blend, a color brighter than its alpha
+	  (a glow, an additive particle, light with no coverage) survives.*/
+	transparency_premultiplied = 5,
 } transparency_;
 
 /*Depth test describes how this material looks at and responds

@@ -33,6 +33,7 @@ skr_material_info_t material_build_info(material_t material) {
 	case transparency_none:  info.blend_state = skr_blend_off;      break;
 	case transparency_blend: info.blend_state = skr_blend_alpha;    break;
 	case transparency_add:   info.blend_state = skr_blend_additive; break;
+	case transparency_premultiplied: info.blend_state = skr_blend_premultiplied; break;
 	default:                 info.blend_state = skr_blend_off;      break;
 	}
 
