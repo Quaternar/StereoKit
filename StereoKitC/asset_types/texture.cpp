@@ -104,8 +104,14 @@ bool tex_format_is_mippable(tex_format_ format) {
 skr_tex_flags_ tex_type_to_skr_flags(tex_type_ type) {
 	// Z-buffers are depth attachments (not sampled), in-pass readable so
 	// post-process effects can take depth as an input attachment.
+	// A zbuffer that is also a depthtarget keeps its contents after the pass
+	// (readable), for work recorded outside StereoKit such as a depth resolve.
+	// Readable has to be set at creation: a non-readable depth is a transient
+	// discard attachment (lazily allocated on tilers, never transitioned).
 	if (type & tex_type_zbuffer) {
-		return (skr_tex_flags_)(skr_tex_flags_writeable | skr_tex_flags_input_attachment);
+		skr_tex_flags_ flags = (skr_tex_flags_)(skr_tex_flags_writeable | skr_tex_flags_input_attachment);
+		if (type & tex_type_depthtarget) flags = (skr_tex_flags_)(flags | skr_tex_flags_readable);
+		return flags;
 	}
 
 	// Most textures are sampled, transient attachments never are. Both halves
